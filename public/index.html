@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Fighters League 2027 | Player Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --bg:#070b14; --panel:#101827; --panel2:#0b1220; --blue:#2388ff; --blue2:#56b4ff; --white:#f5f8ff; --muted:#9eacc2; --line:#26364d; --error:#ff7777; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--white); font-family:Arial, Helvetica, sans-serif; }
+    .page { width:min(760px, calc(100% - 28px)); margin:36px auto; }
+    header { text-align:center; margin-bottom:24px; }
+    .league-logo { display:block; width:min(100%, 360px); height:auto; margin:0 auto 18px; object-fit:contain; }
+    .eyebrow { color:var(--blue2); font-size:12px; font-weight:700; letter-spacing:3px; }
+    h1 { margin:10px 0 8px; font-size:clamp(27px, 5vw, 42px); letter-spacing:1px; }
+    header p { margin:0; color:var(--muted); font-size:14px; }
+    .fee { display:inline-block; margin-top:16px; padding:9px 18px; border:1px solid #276fbd; border-radius:8px; background:#0b1c32; font-weight:700; }
+    form { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:clamp(18px, 4vw, 30px); box-shadow:0 18px 55px rgba(0,0,0,.25); }
+    .field { margin-bottom:19px; }
+    label { display:block; margin-bottom:8px; font-size:14px; font-weight:700; }
+    input, select { width:100%; min-height:48px; padding:12px 14px; color:var(--white); background:var(--panel2); border:1px solid #34465f; border-radius:8px; outline:none; font-size:15px; }
+    input:focus, select:focus { border-color:var(--blue2); box-shadow:0 0 0 3px rgba(35,136,255,.13); }
+    input:disabled, select:disabled { opacity:.42; cursor:not-allowed; }
+    input[type=file] { padding:10px; }
+    input[type=file]::file-selector-button { background:#173b63; color:white; border:0; border-radius:5px; padding:8px 12px; margin-right:12px; cursor:pointer; }
+    .hint { margin:7px 0 0; color:var(--muted); font-size:12px; }
+    .error { display:none; margin-top:6px; color:var(--error); font-size:12px; }
+    .field.invalid .error { display:block; }
+    .field.invalid input, .field.invalid select { border-color:var(--error); }
+    .payment-box { padding:16px; background:#0b1220; border:1px dashed #46617f; border-radius:10px; margin:8px 0 20px; }
+    .qr-placeholder { min-height:145px; display:grid; place-items:center; text-align:center; border-radius:8px; background:#111e30; color:#b8c7dc; padding:18px; }
+    .qr-placeholder strong { display:block; color:white; margin-bottom:6px; }
+    .submit { width:100%; min-height:50px; margin-top:4px; border:0; border-radius:8px; background:var(--blue); color:white; font-size:16px; font-weight:700; cursor:pointer; }
+    .submit:disabled { background:#34445a; color:#8998ad; cursor:not-allowed; }
+    .notice { margin:18px 0 0; color:var(--muted); font-size:12px; line-height:1.6; text-align:center; }
+    .status { display:none; margin-top:14px; padding:12px; border-radius:8px; background:#291d20; color:#ffd0d0; font-size:13px; line-height:1.5; }
+    footer { color:#66758b; text-align:center; font-size:11px; margin:20px 0; }
+  
+/* UFL 54-slot registration counter */
+.slots-card{margin:0 auto 20px;padding:15px 18px;border:1px solid #276fbd;border-radius:10px;background:#0b1c32;text-align:left}
+.slots-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.slots-count{color:#8fc5ff;white-space:nowrap}
+.slots-track{height:9px;margin-top:11px;overflow:hidden;border-radius:99px;background:#26364d}
+.slots-fill{width:0%;height:100%;border-radius:99px;background:#287bd1;transition:width .2s ease}
+.slots-note{margin:9px 0 0;color:#aebbd0;font-size:12px;line-height:1.5}
+.closed-message{display:none;margin:0 0 18px;padding:14px;border:1px solid #9b4545;border-radius:9px;background:#2b171b;color:#ffd0d0;text-align:center;font-weight:700}
+
+</style>
+
+<style>
+/* UFL_CINEMATIC_THUNDERSTORM_V1 */
+#ufl-thunderstorm {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(35,91,155,.30), transparent 60%),
+    linear-gradient(180deg, rgba(2,10,28,.12), rgba(0,4,15,.42));
+}
+#ufl-thunderstorm canvas { display:block; width:100%; height:100%; }
+body { background-color:#020713 !important; }
+body > *:not(#ufl-thunderstorm) { position:relative; z-index:1; }
+</style>
+
+<style>.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs a{flex:1;text-align:center;padding:12px 6px;border:1px solid #276fbd;border-radius:8px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}.tabs a.on{background:#2388ff}
+@media print{body{background:#fff!important;color:#000}header,footer,.no-print,#ufl-thunderstorm{display:none!important}.row{background:#fff;break-inside:avoid}}</style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <img class="league-logo" src="ultimate-fighters-logo.webp" alt="Ultimate Fighters League logo" />
+      <div class="eyebrow">PLAYER REGISTRATION • 2027</div>
+      <h1>ULTIMATE FIGHTERS LEAGUE</h1>
+      <p>Complete the player registration form step by step.</p>
+      <div class="fee">Registration Fee: ₹300 / Player</div>
+    </header>
+<nav class="tabs no-print"><a href="#register">Registration</a><a href="#players">Approved players</a><a href="#organiser">Organiser</a></nav>
+<div id="view-register">
+
+
+    
+<section class="slots-card" aria-live="polite">
+  <div class="slots-top"><span>REGISTRATION SLOTS</span><span class="slots-count" id="slotsCount">Checking… / 54</span></div>
+  <div class="slots-track" aria-hidden="true"><div class="slots-fill" id="slotsFill"></div></div>
+  <p class="slots-note" id="slotsNote">Only payment-verified, organiser-approved registrations count toward the 54 slots.</p>
+</section>
+<div class="closed-message" id="closedMessage">All 54 registration slots are confirmed. Registrations are now closed.</div>
+<form id="registrationForm" novalidate>
+      <div class="field" data-field="name">
+        <label for="playerName">1. Player Name</label>
+        <input id="playerName" name="playerName" type="text" placeholder="Enter full name" autocomplete="name" required />
+        <div class="error">This field is required.</div>
+      </div>
+
+      <div class="field" data-field="dob">
+        <label for="dob">2. Date of Birth</label>
+        <input id="dob" name="dob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="bday" disabled required />
+        <p class="hint">Eligibility: Date of birth must be 2008 or later.</p>
+        <div class="error">Enter a valid date. Only players born in 2008 or later are eligible.</div>
+      </div>
+
+      <div class="field" data-field="mobile">
+        <label for="mobile">3. Mobile Number</label>
+        <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" disabled required />
+        <div class="error">Enter a valid 10-digit Indian mobile number.</div>
+      </div>
+
+      <div class="field" data-field="category">
+        <label for="category">4. Playing Category</label>
+        <select id="category" name="category" disabled required>
+          <option value="">Select one category</option>
+          <option value="Batsman">Batsman</option>
+          <option value="Bowler">Bowler</option>
+          <option value="Wicketkeeper">Wicketkeeper</option>
+          <option value="All-Rounder">All-Rounder</option>
+        </select>
+        <div class="error">This field is required.</div>
+      </div>
+
+      <div class="field" data-field="photo">
+        <label for="photo">5. Player Photo</label>
+        <input id="photo" name="photo" type="file" accept="image/*" disabled required />
+        <div class="error">Please upload the player's photo.</div>
+      </div>
+
+      <section class="payment-box">
+        <label>6. Registration Payment</label>
+        <img src="qr.jpg" alt="UPI QR: Rupesh Sharma" style="display:block;width:min(100%,300px);margin:auto;border-radius:8px">
+        <p class="hint">Pay exactly ₹300. Upload the payment screenshot below. Registration will only be accepted after the transaction is verified securely.</p>
+      </section>
+
+      <div class="field" data-field="paymentScreenshot">
+        <label for="paymentScreenshot">7. Payment Screenshot</label>
+        <input id="paymentScreenshot" name="paymentScreenshot" type="file" accept="image/*" disabled required />
+        <div class="error">Please upload the payment screenshot.</div>
+      </div>
+
+      <button class="submit" id="submitBtn" type="submit" disabled>Submit Registration</button>
+      <div class="status" id="statusMessage" role="status"></div>
+      <p class="notice">Your details and payment must be checked by the tournament organizer. A screenshot alone is not proof of a successful payment.</p>
+    </form>
+    </div>
+<div id="view-players" hidden><h1>Approved players</h1>
+<form id="f"><input id="m" placeholder="Mobile number" maxlength="10" required><input id="d" class="gap" placeholder="Date of birth DD/MM/YYYY" maxlength="10" required><button class="submit">Check my status</button><p id="out" role="status"></p></form>
+<h2 id="c"></h2><div id="l"></div></div>
+<div id="view-organiser" hidden><h1>Organiser dashboard</h1>
+<form id="login"><p style="margin-top:0;font-weight:700;color:#ffd0d0">Only the organiser can open this section. Players do not have access.</p><input id="pw" type="password" placeholder="Organiser password" required><button class="submit gap">Login</button><p id="err"></p></form>
+<section id="dash" hidden><h2 id="count"></h2><div class="no-print"><button class="btn" data-v="pending">Pending</button><button class="btn" data-v="approved">Approved</button><button class="btn" data-v="rejected">Rejected</button><button class="btn" id="print">Print / PDF</button><button class="btn" id="csv">CSV download</button></div><div id="list"></div></section></div>
+<footer>© 2027 Ultimate Fighters League</footer>
+  </main>
+
+<script>
+(() => {
+  const ids = ["playerName", "dob", "mobile", "category", "photo", "paymentScreenshot"];
+  const els = ids.map(id => document.getElementById(id));
+  const form = document.getElementById("registrationForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const status = document.getElementById("statusMessage");
+
+  function validDate(value) {
+    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
+    if (!match) return false;
+    const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
+    const date = new Date(year, month - 1, day);
+    const today = new Date(); today.setHours(0,0,0,0);
+    return date.getFullYear() === year && date.getMonth() === month - 1 &&
+      date.getDate() === day && date <= today && year >= 2008;
+  }
+
+  function isValid(index) {
+    const el = els[index];
+    if (index === 0) return el.value.trim().length >= 2;
+    if (index === 1) return validDate(el.value);
+    if (index === 2) return /^[6-9]\d{9}$/.test(el.value.trim());
+    if (index === 3) return ["Batsman","Bowler","Wicketkeeper","All-Rounder"].includes(el.value);
+    if (index === 4 || index === 5) return !!(el.files && el.files.length);
+    return false;
+  }
+
+  function setError(index, show) {
+    const wrapper = els[index].closest(".field");
+    wrapper.classList.toggle("invalid", show);
+  }
+
+  function update() {
+    let firstIncomplete = -1;
+    for (let i = 0; i < els.length; i++) {
+      if (!isValid(i)) { firstIncomplete = i; break; }
+    }
+    els.forEach((el, i) => {
+      el.disabled = i > 0 && !isValid(i - 1);
+      if (i > 0 && el.disabled) setError(i, false);
+    });
+    submitBtn.disabled = firstIncomplete !== -1;
+  }
+
+  els.forEach((el, index) => {
+    const eventName = el.type === "file" || el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(eventName, () => {
+      setError(index, el.value !== "" && !isValid(index));
+      if (index === 1 && el.value.length === 2 && !el.value.includes("/")) el.value += "/";
+      if (index === 1 && el.value.length === 5 && (el.value.match(/\//g) || []).length === 1) el.value += "/";
+      update();
+    });
+    el.addEventListener("blur", () => {
+      if (!isValid(index)) setError(index, true);
+    });
+  });
+
+  const shrink = async file => {
+    const img = await createImageBitmap(file);
+    const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = img.width * k; c.height = img.height * k;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", .85);
+  };
+  let sending = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    update();
+    if (submitBtn.disabled || sending) return;
+    sending = true; submitBtn.textContent = "Submitting…";
+    status.style.display = "block"; status.textContent = "";
+    try {
+      const [name, dob, mobile, category] = els.map(e => e.value.trim());
+      const res = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, dob, mobile, category, photo: await shrink(els[4].files[0]), payment: await shrink(els[5].files[0]) }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      form.reset(); update();
+      status.textContent = "Form submitted. The organiser will verify your payment and approve it. Check your status in the Approved players tab.";
+    } catch (e) {
+      status.textContent = e.message || "Submission failed. Check your internet connection and try again.";
+    }
+    sending = false; submitBtn.textContent = "Submit Registration";
+  });
+
+  update();
+})();
+</script>
+
+<script>
+(() => {
+  const LIMIT = 54;
+  const countEl = document.getElementById("slotsCount");
+  const fillEl = document.getElementById("slotsFill");
+  const noteEl = document.getElementById("slotsNote");
+  const closedEl = document.getElementById("closedMessage");
+  const formEl = document.querySelector("form");
+
+  async function refreshRegistrationSlots() {
+    try {
+      const response = await fetch("/api/slots", { cache: "no-store" });
+      if (!response.ok) throw new Error("Slots endpoint unavailable");
+      const data = await response.json();
+      const confirmed = Number(data.confirmed);
+      if (!Number.isInteger(confirmed) || confirmed < 0 || confirmed > LIMIT) {
+        throw new Error("Invalid confirmed count");
+      }
+      countEl.textContent = `${confirmed} / ${LIMIT} confirmed`;
+      fillEl.style.width = `${(confirmed / LIMIT) * 100}%`;
+      noteEl.textContent = `${LIMIT - confirmed} slots remaining. Only verified and approved payments are counted.`;
+      const full = confirmed >= LIMIT;
+      closedEl.style.display = full ? "block" : "none";
+      if (formEl) {
+        formEl.querySelectorAll("input,select,textarea,button").forEach(el => { if (full) el.disabled = true; });
+        formEl.setAttribute("aria-disabled", String(full));
+      }
+    } catch (_) {
+      countEl.textContent = `— / ${LIMIT}`;
+      fillEl.style.width = "0%";
+      noteEl.textContent = "Live slot count is not connected yet. This preview does not invent or locally count registrations.";
+    }
+  }
+  refreshRegistrationSlots();
+  window.setInterval(refreshRegistrationSlots, 15000);
+})();
+</script>
+
+
+<script>
+/* UFL_CINEMATIC_THUNDERSTORM_V1 */
+(() => {
+  function init() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('ufl-thunderstorm')) return;
+    const layer = document.createElement('div');
+    layer.id = 'ufl-thunderstorm';
+    const canvas = document.createElement('canvas');
+    layer.appendChild(canvas);
+    document.body.prepend(layer);
+    const ctx = canvas.getContext('2d');
+    let w=0,h=0,dpr=1,drops=[],bolt=null,flash=0,nextStrike=0;
+    const rand=(a,b)=>a+Math.random()*(b-a);
+    function resize() {
+      dpr=Math.min(devicePixelRatio||1,2); w=innerWidth; h=innerHeight;
+      canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      drops=Array.from({length:Math.min(320,Math.floor(w/4))},()=>({
+        x:rand(0,w),y:rand(0,h),len:rand(12,28),speed:rand(8,17),alpha:rand(.12,.34)
+      }));
+    }
+    function createBolt() {
+      let x=rand(w*.12,w*.88),y=-12;
+      const points=[[x,y]], branches=[];
+      for(let i=0;i<15;i++) {
+        x+=rand(-w*.045,w*.045); y+=rand(h*.024,h*.055);
+        points.push([x,y]);
+      }
+      for(let i=3;i<points.length-2;i+=3) if(Math.random()<.72) {
+        let [bx,by]=points[i]; const branch=[[bx,by]];
+        for(let j=0;j<3;j++) {
+          bx+=rand(-42,42); by+=rand(16,43); branch.push([bx,by]);
+        }
+        branches.push(branch);
+      }
+      return {points,branches,until:performance.now()+155};
+    }
+    function drawBolt(points,width,alpha) {
+      ctx.save(); ctx.globalAlpha=alpha; ctx.lineJoin='round'; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(...points[0]);
+      for(let i=1;i<points.length;i++) ctx.lineTo(...points[i]);
+      ctx.strokeStyle='#9ed5ff'; ctx.lineWidth=width;
+      ctx.shadowColor='#3a9cff'; ctx.shadowBlur=32; ctx.stroke();
+      ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,width*.25);
+      ctx.shadowBlur=9; ctx.stroke(); ctx.restore();
+    }
+    function frame(now) {
+      ctx.clearRect(0,0,w,h);
+      const sky=ctx.createLinearGradient(0,0,0,h);
+      sky.addColorStop(0,'rgba(3,15,38,.10)');
+      sky.addColorStop(1,'rgba(0,4,16,.36)');
+      ctx.fillStyle=sky; ctx.fillRect(0,0,w,h);
+      const haze=ctx.createRadialGradient(w*.52,h*.05,5,w*.52,h*.05,w*.7);
+      haze.addColorStop(0,'rgba(46,105,170,.10)');
+      haze.addColorStop(1,'rgba(0,8,24,0)');
+      ctx.fillStyle=haze; ctx.fillRect(0,0,w,h*.7);
+      ctx.lineWidth=1;
+      for(const d of drops) {
+        ctx.strokeStyle=`rgba(150,200,245,${d.alpha})`;
+        ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-4,d.y+d.len); ctx.stroke();
+        d.x-=2.1; d.y+=d.speed;
+        if(d.y>h+30) { d.y=-d.len; d.x=rand(0,w); }
+      }
+      if(now>nextStrike) {
+        bolt=createBolt(); flash=1; nextStrike=now+rand(2600,6500);
+      }
+      if(bolt && now<bolt.until) {
+        const alpha=Math.min(1,(bolt.until-now)/48);
+        drawBolt(bolt.points,4,alpha);
+        bolt.branches.forEach(b=>drawBolt(b,2,alpha*.8));
+      }
+      if(flash>.025) {
+        ctx.fillStyle=`rgba(140,200,255,${flash*.13})`;
+        ctx.fillRect(0,0,w,h); flash*=.76;
+      } else flash=0;
+      requestAnimationFrame(frame);
+    }
+    addEventListener('resize',resize,{passive:true});
+    resize(); nextStrike=performance.now()+950; requestAnimationFrame(frame);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+
+<script>
+(()=>{
+f.onsubmit=async e=>{e.preventDefault();const r=await(await fetch("/api/status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mobile:m.value.trim(),dob:d.value.trim()})})).json();
+out.textContent={pending:"Pending: the organiser has not reviewed it yet.",approved:"Approved. Your slot is confirmed.",rejected:"Rejected: payment not received. Please contact the organiser."}[r.status]||"No form found for this number and date of birth."};
+async function load(){const a=await(await fetch("/api/approved")).json();c.textContent=a.length+" / 54 confirmed";l.replaceChildren(...a.map((p,i)=>{const x=document.createElement("div");x.className="row";x.textContent=(i+1)+". "+p.name+" (" +p.category+")";return x}))}
+load();setInterval(load,15000);
+})();
+</script>
+<script>
+(()=>{
+let all=[],view="pending",full=false;
+const $=id=>document.getElementById(id), ok=()=>all.filter(p=>p.status==="approved").sort((a,b)=>a.approvedAt-b.approvedAt);
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function load(){const r=await fetch("/api/admin/players");if(!r.ok){$("login").hidden=false;$("dash").hidden=true;return}
+all=await r.json();$("login").hidden=true;$("dash").hidden=false;
+if(ok().length>=54&&!full){full=true;view="approved"}
+draw()}
+function draw(){const n=ok().length;$("count").textContent=(n>=54?"Final player list: ":"")+n+" / 54 approved";
+const rows=view==="approved"?ok():all.filter(p=>p.status===view);
+$("list").innerHTML=rows.map((p,i)=>'<div class="row"><img src="/api/admin/file/'+p.id+'-photo.jpg" alt="Player photo"><div><b>'+(i+1)+". "+esc(p.name)+"</b><br>Phone: "+esc(p.mobile)+"<br>DOB: "+esc(p.dob)+"<br>"+esc(p.category)+'<div class="no-print"><a style="color:#56b4ff" target="_blank" href="/api/admin/file/'+p.id+'-payment.jpg">Payment screenshot</a><br>'+(p.status!=="approved"?'<button class="btn" data-id="'+p.id+'" data-s="approved">Approve</button>':"")+(p.status!=="rejected"?'<button class="btn" data-id="'+p.id+'" data-s="rejected">Reject</button>':"")+"</div></div></div>").join("")||"<p>No players in this list yet.</p>"}
+document.onclick=async e=>{const d=e.target.dataset;if(d.v){view=d.v;draw()}if(d.id){const r=await post("/api/admin/decide",{id:d.id,status:d.s});if(!r.ok)alert((await r.json()).error);load()}};
+$("login").onsubmit=async e=>{e.preventDefault();const r=await post("/api/login",{password:$("pw").value});if(r.ok)load();else $("err").textContent=(await r.json()).error};
+$("print").onclick=()=>print();
+$("csv").onclick=()=>{const q=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const t=[["No","Name","Phone","DOB","Category"],...ok().map((p,i)=>[i+1,p.name,p.mobile,p.dob,p.category])].map(r=>r.map(q).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="ufl-players.csv";a.click()};
+const lock=async()=>{await post("/api/logout",{});all=[];$("list").innerHTML="";$("pw").value="";$("err").textContent="";load()};
+addEventListener("hashchange",lock);lock();setInterval(load,15000);
+})();
+</script>
+<script>
+const show=()=>{const h=location.hash.slice(1)||({"/admin":"organiser","/list.html":"players"}[location.pathname])||"register";
+["register","players","organiser"].forEach(v=>document.getElementById("view-"+v).hidden=v!==h);
+document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.hash==="#"+h))};
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>

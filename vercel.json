@@ -1,0 +1,5 @@
+{ "rewrites": [
+  { "source": "/api/:p*", "destination": "/api/index?p=:p*" },
+  { "source": "/admin", "destination": "/index.html" },
+  { "source": "/list.html", "destination": "/index.html" }
+] }

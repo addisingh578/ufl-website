@@ -1,0 +1,43 @@
+
+    :root { --bg:#070b14; --panel:#101827; --panel2:#0b1220; --blue:#2388ff; --blue2:#56b4ff; --white:#f5f8ff; --muted:#9eacc2; --line:#26364d; --error:#ff7777; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--white); font-family:Arial, Helvetica, sans-serif; }
+    .page { width:min(760px, calc(100% - 28px)); margin:36px auto; }
+    header { text-align:center; margin-bottom:24px; }
+    .league-logo { display:block; width:min(100%, 360px); height:auto; margin:0 auto 18px; object-fit:contain; }
+    .eyebrow { color:var(--blue2); font-size:12px; font-weight:700; letter-spacing:3px; }
+    h1 { margin:10px 0 8px; font-size:clamp(27px, 5vw, 42px); letter-spacing:1px; }
+    header p { margin:0; color:var(--muted); font-size:14px; }
+    .fee { display:inline-block; margin-top:16px; padding:9px 18px; border:1px solid #276fbd; border-radius:8px; background:#0b1c32; font-weight:700; }
+    form { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:clamp(18px, 4vw, 30px); box-shadow:0 18px 55px rgba(0,0,0,.25); }
+    .field { margin-bottom:19px; }
+    label { display:block; margin-bottom:8px; font-size:14px; font-weight:700; }
+    input, select { width:100%; min-height:48px; padding:12px 14px; color:var(--white); background:var(--panel2); border:1px solid #34465f; border-radius:8px; outline:none; font-size:15px; }
+    input:focus, select:focus { border-color:var(--blue2); box-shadow:0 0 0 3px rgba(35,136,255,.13); }
+    input:disabled, select:disabled { opacity:.42; cursor:not-allowed; }
+    input[type=file] { padding:10px; }
+    input[type=file]::file-selector-button { background:#173b63; color:white; border:0; border-radius:5px; padding:8px 12px; margin-right:12px; cursor:pointer; }
+    .hint { margin:7px 0 0; color:var(--muted); font-size:12px; }
+    .error { display:none; margin-top:6px; color:var(--error); font-size:12px; }
+    .field.invalid .error { display:block; }
+    .field.invalid input, .field.invalid select { border-color:var(--error); }
+    .payment-box { padding:16px; background:#0b1220; border:1px dashed #46617f; border-radius:10px; margin:8px 0 20px; }
+    .qr-placeholder { min-height:145px; display:grid; place-items:center; text-align:center; border-radius:8px; background:#111e30; color:#b8c7dc; padding:18px; }
+    .qr-placeholder strong { display:block; color:white; margin-bottom:6px; }
+    .submit { width:100%; min-height:50px; margin-top:4px; border:0; border-radius:8px; background:var(--blue); color:white; font-size:16px; font-weight:700; cursor:pointer; }
+    .submit:disabled { background:#34445a; color:#8998ad; cursor:not-allowed; }
+    .notice { margin:18px 0 0; color:var(--muted); font-size:12px; line-height:1.6; text-align:center; }
+    .status { display:none; margin-top:14px; padding:12px; border-radius:8px; background:#291d20; color:#ffd0d0; font-size:13px; line-height:1.5; }
+    footer { color:#66758b; text-align:center; font-size:11px; margin:20px 0; }
+  
+/* UFL 54-slot registration counter */
+.slots-card{margin:0 auto 20px;padding:15px 18px;border:1px solid #276fbd;border-radius:10px;background:#0b1c32;text-align:left}
+.slots-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;font-weight:700}
+.slots-count{color:#8fc5ff;white-space:nowrap}
+.slots-track{height:9px;margin-top:11px;overflow:hidden;border-radius:99px;background:#26364d}
+.slots-fill{width:0%;height:100%;border-radius:99px;background:#287bd1;transition:width .2s ease}
+.slots-note{margin:9px 0 0;color:#aebbd0;font-size:12px;line-height:1.5}
+.closed-message{display:none;margin:0 0 18px;padding:14px;border:1px solid #9b4545;border-radius:9px;background:#2b171b;color:#ffd0d0;text-align:center;font-weight:700}
+
+body{background:#020713}.row{display:flex;gap:14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.row img{width:96px;height:96px;object-fit:cover;border-radius:6px}.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:9px 14px;margin:6px 6px 0 0;cursor:pointer}.gap{margin:10px 0}
+@media print{body{background:#fff;color:#000}.no-print{display:none}.row{background:#fff;break-inside:avoid}}
